@@ -1,6 +1,7 @@
 # selectflat
 
-`selectflat` is a dependency-free browser ESM reimplementation of Fil's Observable notebook [`@fil/selectflat`](https://observablehq.com/@fil/selectflat).
+_A widget to browse a list of elements using hover._
+
 
 It keeps the same core interaction model:
 
@@ -257,13 +258,36 @@ python3 -m http.server
 
 Then open `http://localhost:8000/examples/`.
 
-## Publish
 
-This package is configured as a plain ESM npm module. A typical publish flow is:
+## Credits
 
-```sh
-npm test
-npm publish
+This is reimplementation of Fil's Observable notebook [`@fil/selectflat`](https://observablehq.com/@fil/selectflat).
+
+## CSS themes
+
+The default appearance works without an extra stylesheet. Optional `dark`, `ocean`,
+and `forest` themes are separate CSS files. Load any themes you need:
+
+```html
+<link rel="stylesheet" href="./themes/ocean.css">
 ```
 
-If `selectflat` is already taken on npm, update the `name` field in [package.json](./package.json) before publishing.
+With a bundler that supports CSS imports, use `import "selectflat/themes/ocean.css"`.
+Then apply the theme to an individual control:
+
+```js
+const control = selectFlat({ options: ["A", "B", "C"] });
+control.dataset.theme = "ocean";
+```
+
+Change `data-theme` at runtime to switch between loaded stylesheets, or remove it
+to restore the default. Themes can coexist on the same page. Customize their
+`--selectflat-*` variables in your own stylesheet; defaults have zero specificity.
+Theme colors cover text, selected and hovered labels, disabled cells, borders and
+focus rings. Themes leave your layout and text settings intact.
+
+## Tests
+
+Run `npm install` followed by `npm test` for the Node test suite using jsdom.
+Tests cover DOM behavior and stylesheet integration; jsdom does not verify visual
+rendering or native touch hit testing.

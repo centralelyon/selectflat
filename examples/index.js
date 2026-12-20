@@ -624,3 +624,15 @@ renderSnippet(
 );
 
 syncProgrammaticChoice();
+
+for (const theme of ["dark", "ocean", "forest"]) {
+  const control = selectFlat({
+    title: theme, options: ["Alpha", "Beta", { label: "Disabled", disabled: true }],
+    text: { visibility: "always", width: "content" }, layout: { size: 28, gap: 4 }
+  });
+  control.dataset.theme = theme;
+  const wrapper = document.createElement("div");
+  wrapper.className = "example";
+  wrapper.append(control);
+  document.querySelector("#example-themes").append(wrapper);
+}

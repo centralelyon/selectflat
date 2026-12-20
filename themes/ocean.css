@@ -1,0 +1,16 @@
+/* Apply to a selectFlat form with data-theme="ocean". */
+.selectflat[data-theme="ocean"] {
+  --selectflat-text: #0c4a6e;
+  --selectflat-muted: #475569;
+  --selectflat-surface: #f0f9ff;
+  --selectflat-option: #e0f2fe;
+  --selectflat-selected: #0369a1;
+  --selectflat-selected-text: #ffffff;
+  --selectflat-hover: #bae6fd;
+  --selectflat-hover-text: #0c4a6e;
+  --selectflat-disabled: #e2e8f0;
+  --selectflat-border: #0284c7;
+  --selectflat-forced-border: #4338ca;
+  --selectflat-focus: #0369a1;
+  --selectflat-radius: 0.3rem;
+}

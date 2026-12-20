@@ -1,0 +1,16 @@
+/* Apply to a selectFlat form with data-theme="forest". */
+.selectflat[data-theme="forest"] {
+  --selectflat-text: #14532d;
+  --selectflat-muted: #4b5563;
+  --selectflat-surface: #f0fdf4;
+  --selectflat-option: #dcfce7;
+  --selectflat-selected: #166534;
+  --selectflat-selected-text: #ffffff;
+  --selectflat-hover: #bbf7d0;
+  --selectflat-hover-text: #14532d;
+  --selectflat-disabled: #e5e7eb;
+  --selectflat-border: #15803d;
+  --selectflat-forced-border: #854d0e;
+  --selectflat-focus: #166534;
+  --selectflat-radius: 0.15rem;
+}

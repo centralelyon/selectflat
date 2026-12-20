@@ -223,7 +223,7 @@ function createScopedStyles(id, showOutput, layout, text) {
   const optionWrap = isGrid ? "wrap" : layout.wrap;
 
   return `
-#${id} {
+:where(#${id}) {
   --selectflat-text: #18181b;
   --selectflat-muted: #57534e;
   --selectflat-surface: #fffdf8;
@@ -233,6 +233,13 @@ function createScopedStyles(id, showOutput, layout, text) {
   --selectflat-disabled: #d6d3d1;
   --selectflat-border: #18181b;
   --selectflat-forced-border: #1459c7;
+  --selectflat-selected-text: #ffffff;
+  --selectflat-hover-text: #18181b;
+  --selectflat-focus: #1459c7;
+  --selectflat-radius: 0;
+}
+
+#${id} {
   --selectflat-option-size: ${layout.size};
   --selectflat-option-gap: ${layout.gap};
   --selectflat-option-direction: ${optionDirection};
@@ -311,7 +318,7 @@ function createScopedStyles(id, showOutput, layout, text) {
   margin: 0;
   padding: 0;
   border: 0.5px solid var(--selectflat-border);
-  border-radius: 0;
+  border-radius: var(--selectflat-radius);
   background: var(--selectflat-option);
   color: var(--selectflat-text);
   font: inherit;
@@ -378,6 +385,7 @@ function createScopedStyles(id, showOutput, layout, text) {
 
 #${id} .${CLASS_NAME}__option[data-selected="true"] {
   background: var(--selectflat-selected);
+  color: var(--selectflat-selected-text);
 }
 
 #${id} .${CLASS_NAME}__option[data-forced="true"] {
@@ -388,20 +396,22 @@ function createScopedStyles(id, showOutput, layout, text) {
 
 #${id} .${CLASS_NAME}__option[data-hovered="true"] {
   background: var(--selectflat-hover);
+  color: var(--selectflat-hover-text);
 }
 
 #${id} .${CLASS_NAME}__option[aria-disabled="true"] {
   background: var(--selectflat-disabled);
+  color: var(--selectflat-muted);
   border-color: var(--selectflat-muted);
   cursor: not-allowed;
 }
 
 #${id} .${CLASS_NAME}__option[aria-disabled="true"][data-hovered="true"] {
-  background: #c9c6c1;
+  background: var(--selectflat-disabled);
 }
 
 #${id} .${CLASS_NAME}__option:focus-visible {
-  outline: 2px solid #1459c7;
+  outline: 2px solid var(--selectflat-focus);
   outline-offset: 2px;
 }
 
@@ -581,7 +591,6 @@ export function selectFlat(config = {}) {
   function syncOutput() {
     const indexes = activeIndexes();
     const labels = labelsForIndexes(options, indexes);
-    let outputText = labels;
 
     if (indexes.length === 1 && options[indexes[0]].image) {
       const option = options[indexes[0]];
@@ -595,12 +604,10 @@ export function selectFlat(config = {}) {
 
       outputNode.textContent = "";
       outputNode.append(inner);
-      outputText = String(option.value ?? "");
     } else {
       outputNode.textContent = labels;
     }
 
-    outputNode.value = outputText;
   }
 
   function renderButtons() {
